@@ -1,0 +1,47 @@
+# Examination-interval rules for Gulf Lifting Inspections (UAE).
+# IMPORTANT: every interval below is a DRAFT working assumption (verified: false).
+# Replace each value and fill each source_url after reading the primary documents
+# (OSHAD-SF Abu Dhabi, Dubai Municipality code of practice, RAK authority).
+# Intervals live HERE, not in code, so a new country = a new YAML file.
+jurisdiction: UAE
+version: "0.1-draft"
+
+groups:
+  lifting_machine:
+    interval_months: 12
+    rule_id: UAE-LM-12
+    source: "DRAFT - lifting machines 12 months. Reference model: UK LOLER 1998 reg. 9. TODO: confirm against OSHAD-SF / Dubai Municipality text"
+    source_url: "https://www.legislation.gov.uk/uksi/1998/2307/regulation/9"
+    verified: false
+  lifting_accessory:
+    interval_months: 6
+    rule_id: UAE-ACC-6
+    source: "DRAFT - lifting accessories 6 months. Reference model: UK LOLER 1998 reg. 9. TODO: confirm against OSHAD-SF / Dubai Municipality text"
+    source_url: "https://www.legislation.gov.uk/uksi/1998/2307/regulation/9"
+    verified: false
+  lifting_persons:
+    interval_months: 6
+    rule_id: UAE-PER-6
+    source: "DRAFT - equipment lifting persons 6 months. Reference model: UK LOLER 1998 reg. 9. TODO: confirm against OSHAD-SF / Dubai Municipality text"
+    source_url: "https://www.legislation.gov.uk/uksi/1998/2307/regulation/9"
+    verified: false
+
+categories:
+  chain_block:     {group: lifting_machine}
+  lever_hoist:     {group: lifting_machine}
+  electric_hoist:  {group: lifting_machine}
+  wire_rope_sling: {group: lifting_accessory}
+  chain_sling:     {group: lifting_accessory}
+  web_sling:       {group: lifting_accessory}
+  round_sling:     {group: lifting_accessory}
+  shackle:         {group: lifting_accessory}
+  hook:            {group: lifting_accessory}
+  pad_eye:         {group: lifting_accessory}   # TODO: check whether fixed points are treated differently
+  spreader_beam:   {group: lifting_accessory}
+  man_basket:      {group: lifting_persons}
+
+# Per-emirate overrides (empty until research finds real differences). Example:
+# overrides:
+#   - {emirate: dubai, group: lifting_accessory, interval_months: 3, rule_id: DXB-ACC-3,
+#      source: "Dubai Municipality ...", source_url: "https://...", verified: true}
+overrides: []

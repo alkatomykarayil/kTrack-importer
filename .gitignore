@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.env
+data/ktrack_store.json
+data/translation_cache.json
+.pytest_cache/
